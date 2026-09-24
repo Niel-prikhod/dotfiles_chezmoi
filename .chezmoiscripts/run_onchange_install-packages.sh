@@ -6,6 +6,7 @@ PACKAGES=(
 	curl
 	zsh
 	tmux
+	inetutils
 	less
 	gcc
 	make

@@ -34,6 +34,7 @@ print the package list to install manually.
 | --- | --- | --- |
 | `zsh` | `zsh` | `~/.zshrc` |
 | `tmux` | `tmux` | `~/.tmux.conf` |
+| `inetutils` | `hostname` | tmux-resurrect save and restore scripts |
 
 ### Neovim (full functionality)
 
@@ -57,7 +58,7 @@ print the package list to install manually.
 ### Arch install command
 
 ```sh
-sudo pacman -S --needed git curl zsh tmux less neovim gcc make tree-sitter-cli ripgrep fd unzip nodejs npm python python-pip git-delta
+sudo pacman -S --needed git curl zsh tmux inetutils less neovim gcc make tree-sitter-cli ripgrep fd unzip nodejs npm python python-pip git-delta
 ```
 
 ## Machine-specific behavior
