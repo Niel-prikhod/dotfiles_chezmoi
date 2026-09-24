@@ -34,35 +34,8 @@ return {
 				}
 			})
 
-			local function force_diagnostics(bufnr)
-				bufnr = bufnr or vim.api.nvim_get_current_buf()
-				local clients = vim.lsp.get_clients({ bufnr = bufnr })
-				for _, client in ipairs(clients) do
-					client:notify("textDocument/didSave", { textDocument = { uri = vim.uri_from_bufnr(bufnr) } })
-					if client:supports_method("workspace/diagnostic/refresh") then
-						client:request("workspace/diagnostic/refresh", {}, function() end, bufnr)
-					end
-				end
-			end
-
-			local on_attach = function(client, bufnr)
-				if client:supports_method("textDocument/formatting") then
-					vim.keymap.set("n", "<leader>f", function()
-							vim.lsp.buf.format({ bufnr = bufnr, timeout_ms = 2000 })
-						end,
-						{ buffer = bufnr, desc = "LSP: Format buffer" })
-				end
-				vim.api.nvim_create_autocmd("BufWritePost", {
-					buffer = bufnr,
-					callback = function()
-						force_diagnostics(bufnr)
-					end,
-				})
-			end
-
 			vim.lsp.config("lua_ls", {
 				filetypes = { 'lua' },
-				on_attach = on_attach,
 				settings = {
 					Lua = {
 						runtime = { version = 'LuaJIT' },
@@ -76,13 +49,17 @@ return {
 				}
 			})
 
+			local pylsp_capabilities = require("cmp_nvim_lsp").default_capabilities()
+			pylsp_capabilities.window = pylsp_capabilities.window or {}
+			pylsp_capabilities.window.workDoneProgress = false
+
 			vim.lsp.config("pylsp", {
 				filetypes = { "python" },
-				on_attach = on_attach,
+				capabilities = pylsp_capabilities,
 				settings = { pylsp = { plugins = { pyflakes = { enabled = true } } } },
 			})
 
-	vim.lsp.config("clangd", {
+			vim.lsp.config("clangd", {
 			cmd = {
 				"clangd",
 				"--background-index",
@@ -90,7 +67,6 @@ return {
 				"--clang-tidy",
 				"--header-insertion=iwyu",
 			},
-			on_attach = on_attach,
 			root_markers = { "compile_commands.json", "build/Debug/compile_commands.json", ".git", ".clangd" },
 				capabilities = require('cmp_nvim_lsp').default_capabilities(),
 			})
@@ -125,16 +101,6 @@ return {
 						})
 					end
 
-					local ft = vim.bo[args.buf].filetype
-					if ft == "c" or ft == "cpp" then return end
-					if client:supports_method('textDocument/formatting') then
-						vim.api.nvim_create_autocmd('BufWritePre', {
-							buffer = args.buf,
-							callback = function()
-								vim.lsp.buf.format({ bufnr = args.buf, id = client.id })
-							end,
-						})
-					end
 				end,
 			})
 
