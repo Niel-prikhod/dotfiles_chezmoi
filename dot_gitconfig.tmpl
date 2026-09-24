@@ -1,9 +1,12 @@
 [user]
 	email = {{ .email | quote }}
-	name = {{ .chezmoi.username }}
+	name = dprikhodko
 [core]  
 	editor = nvim  
-	pager = less
+	pager = less -+F -+X -R
+	autocrlf = input
+	whitespace = cr-at-eol
+
 [alias]  
 	st = status  
 	co = checkout  

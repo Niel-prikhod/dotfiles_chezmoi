@@ -24,6 +24,7 @@ zstyle ':omz:update' mode disabled  # disable automatic updates
 plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
+export XDG_CONFIG_HOME="$HOME/.config"
 
 # User configuration
 export EDITOR='nvim'
@@ -33,6 +34,8 @@ export ARCHFLAGS="-arch $(uname -m)"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/bin:$HOME/opt/oss-cad-suite/bin:$PATH"
 export PATH="/home/niel/.opencode/bin:$PATH"
+export PATH="/c/Users/DPrikhodko/scoop/shims:$PATH"
+export PATH="/c/Users/DPrikhodko/AppData/Local/Microsoft/WinGet/Links:$PATH"
 
 # Aliases
 alias vim="nvim"
@@ -53,6 +56,7 @@ alias zshconf="chezmoi edit ~/.zshrc"
 alias vimconf="chezmoi edit ~/.config/nvim/lua/niel"
 alias chze="chezmoi edit"
 alias chzg="chezmoi git"
+alias projects="cd /c/Users/DPrikhodko/Projects"
 
 export DEBUGINFOD_URLS="$DEBUGINFOD_URLS https://debuginfod.elfutils.org/"
 export DEBUGINFOD_URLS="$DEBUGINFOD_URLS https://debuginfod.archlinux.org/"
