@@ -56,7 +56,18 @@ return {
 			vim.lsp.config("pylsp", {
 				filetypes = { "python" },
 				capabilities = pylsp_capabilities,
-				settings = { pylsp = { plugins = { pyflakes = { enabled = true } } } },
+				flags = { debounce_text_changes = 300 },
+				settings = {
+					pylsp = {
+						plugins = {
+							pyflakes = { enabled = true },
+							autopep8 = { enabled = true },
+							yapf = { enabled = false },
+							mccabe = { enabled = false },
+							jedi_completion = { eager = false, resolve_at_most = 5 },
+						},
+					},
+				},
 			})
 
 			vim.lsp.config("clangd", {
